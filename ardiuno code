@@ -1,10 +1,11 @@
 void setup() {
-  pinMode(0,INPUT);
-  Serial.begin(9600);
+
+  Serial.begin(9600); // config baud rate
  
 }
 void loop() {
-  unsigned int potvalue=analogRead(0);
-  long pwmval= map(potvalue, 0, 1023, 0, 50);
-  Serial.write(pwmval);
+  unsigned int potvalue=analogRead(0);   // read analog value
+  byte pwmval= map(potvalue, 0, 1023, 0, 50); // map 0 to 50
+  Serial.write(pwmval); // sending via uart 
+delay(20);
 }
